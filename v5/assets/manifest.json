@@ -854,20 +854,20 @@
       },
       "animations": {
         "idle": {
-          "file": "creatures/iron/irondwarf_idle_placeholder.png",
+          "file": "creatures/iron/irondwarf_idle.png",
           "frames": 4,
           "fps": 4,
           "repeat": -1
         },
         "walk": {
-          "file": "creatures/iron/irondwarf_walk_placeholder.png",
+          "file": "creatures/iron/irondwarf_walk.png",
           "frames": 8,
           "fps": 8,
           "repeat": -1
         }
       },
-      "status": "placeholder",
-      "note": "iron.irondwarf – Platzhalter (Stufe 1), Anker Fußpunkt"
+      "status": "integrated",
+      "note": "iron.irondwarf – Walk-Sheet KI (art/source/creatures/iron), freigestellt, Idle per make_idle.py aus Frame 1 (Stufe 1), Anker Fußpunkt"
     },
     {
       "id": "creature.iron.crossbowman",
@@ -920,20 +920,20 @@
       },
       "animations": {
         "idle": {
-          "file": "creatures/iron/crossbowman_idle_placeholder.png",
+          "file": "creatures/iron/crossbowman_idle.png",
           "frames": 4,
           "fps": 4,
           "repeat": -1
         },
         "walk": {
-          "file": "creatures/iron/crossbowman_walk_placeholder.png",
+          "file": "creatures/iron/crossbowman_walk.png",
           "frames": 8,
           "fps": 8,
           "repeat": -1
         }
       },
-      "status": "placeholder",
-      "note": "iron.crossbowman – Platzhalter (Stufe 2), Anker Fußpunkt"
+      "status": "integrated",
+      "note": "iron.crossbowman – Walk-Sheet KI (art/source/creatures/iron), freigestellt, Idle per make_idle.py aus Frame 1 (Stufe 2), Anker Fußpunkt"
     },
     {
       "id": "creature.iron.emberbeast",
@@ -986,20 +986,20 @@
       },
       "animations": {
         "idle": {
-          "file": "creatures/iron/emberbeast_idle_placeholder.png",
+          "file": "creatures/iron/emberbeast_idle.png",
           "frames": 4,
           "fps": 4,
           "repeat": -1
         },
         "walk": {
-          "file": "creatures/iron/emberbeast_walk_placeholder.png",
+          "file": "creatures/iron/emberbeast_walk.png",
           "frames": 8,
           "fps": 8,
           "repeat": -1
         }
       },
-      "status": "placeholder",
-      "note": "iron.emberbeast – Platzhalter (Stufe 3), Anker Fußpunkt"
+      "status": "integrated",
+      "note": "iron.emberbeast – Walk-Sheet KI (art/source/creatures/iron), freigestellt, Idle per make_idle.py aus Frame 1 (Stufe 3), Anker Fußpunkt"
     },
     {
       "id": "creature.iron.steelcolossus",
@@ -1052,20 +1052,20 @@
       },
       "animations": {
         "idle": {
-          "file": "creatures/iron/steelcolossus_idle_placeholder.png",
+          "file": "creatures/iron/steelcolossus_idle.png",
           "frames": 4,
           "fps": 4,
           "repeat": -1
         },
         "walk": {
-          "file": "creatures/iron/steelcolossus_walk_placeholder.png",
+          "file": "creatures/iron/steelcolossus_walk.png",
           "frames": 8,
           "fps": 8,
           "repeat": -1
         }
       },
-      "status": "placeholder",
-      "note": "iron.steelcolossus – Platzhalter (Stufe 4), Anker Fußpunkt"
+      "status": "integrated",
+      "note": "iron.steelcolossus (Stahl-Golem, neue Fassung) – Walk-Sheet KI (art/source/creatures/iron), freigestellt, Idle per make_idle.py aus Frame 1 (Stufe 4), Anker Fußpunkt"
     },
     {
       "id": "creature.iron.flamedrake",
@@ -1118,20 +1118,20 @@
       },
       "animations": {
         "idle": {
-          "file": "creatures/iron/flamedrake_idle_placeholder.png",
+          "file": "creatures/iron/flamedrake_idle.png",
           "frames": 4,
           "fps": 4,
           "repeat": -1
         },
         "walk": {
-          "file": "creatures/iron/flamedrake_walk_placeholder.png",
+          "file": "creatures/iron/flamedrake_walk.png",
           "frames": 8,
           "fps": 8,
           "repeat": -1
         }
       },
-      "status": "placeholder",
-      "note": "iron.flamedrake – Platzhalter (Stufe 5), Anker Fußpunkt"
+      "status": "integrated",
+      "note": "iron.flamedrake – Walk-Sheet KI (art/source/creatures/iron), freigestellt, Idle per make_idle.py aus Frame 1 (Stufe 5), Anker Fußpunkt"
     },
     {
       "id": "creature.iron.infernodrake",
@@ -1184,20 +1184,20 @@
       },
       "animations": {
         "idle": {
-          "file": "creatures/iron/mountaintroll_idle_placeholder.png",
+          "file": "creatures/iron/mountaintroll_idle.png",
           "frames": 4,
           "fps": 4,
           "repeat": -1
         },
         "walk": {
-          "file": "creatures/iron/mountaintroll_walk_placeholder.png",
+          "file": "creatures/iron/mountaintroll_walk.png",
           "frames": 8,
           "fps": 8,
           "repeat": -1
         }
       },
-      "status": "placeholder",
-      "note": "Bergtroll (ID iron.infernodrake, ersetzt den Infernodrachen) – Platzhalter (Stufe 7), Anker Fußpunkt"
+      "status": "integrated",
+      "note": "Bergtroll (ID iron.infernodrake, ersetzt den Infernodrachen) (Stufe 7) – Walk-Sheet von GPT (art/source/creatures/iron), freigestellt mit rembg, Idle per make_idle.py aus Frame 1, Anker Fußpunkt"
     },
     {
       "id": "creature.storm.coastwarrior",
@@ -5848,20 +5848,20 @@
       },
       "animations": {
         "idle": {
-          "file": "creatures/iron/bombardier_idle_placeholder.png",
+          "file": "creatures/iron/bombardier_idle.png",
           "frames": 4,
           "fps": 4,
           "repeat": -1
         },
         "walk": {
-          "file": "creatures/iron/bombardier_walk_placeholder.png",
+          "file": "creatures/iron/bombardier_walk.png",
           "frames": 8,
           "fps": 8,
           "repeat": -1
         }
       },
-      "status": "placeholder",
-      "note": "iron.bombardier (Bombardenzwerg) – Platzhalter (Stufe 3), Anker Fußpunkt"
+      "status": "integrated",
+      "note": "iron.bombardier (Bombardenzwerg) – Walk-Sheet KI (art/source/creatures/iron), freigestellt, Idle per make_idle.py aus Frame 1 (Stufe 3), Anker Fußpunkt"
     },
     {
       "id": "creature.storm.tridentguard",
