@@ -1,7 +1,8 @@
 /*
  * Service Worker von Eryvath (PWA): Spiel ohne Netz starten.
- * - bundle/ (Name enthält Prüfsumme, ändert sich nie): zuerst aus dem Zwischenspeicher
- * - alles andere (Seite, Manifest, Grafiken): zuerst aus dem Netz, damit neue Builds und neue Grafiken sofort gelten;
+ * - bundle/ (Prüfsumme im Namen) und Grafiken mit ?v=<Prüfsumme> ändern sich unter ihrer Adresse nie: zuerst aus dem
+ *   Zwischenspeicher, ins Netz nur beim ersten Mal. Eine geänderte Grafik hat im Manifest eine neue Prüfsumme.
+ * - alles andere (Seite, Manifest, Symbole): zuerst aus dem Netz, damit neue Builds und neue Grafiken sofort gelten;
  *   der Zwischenspeicher springt nur ohne Netz ein.
  * Welche Dateien offline bereitliegen sollen, meldet die Seite nach dem Laden (src/app/Pwa.ts).
  */
@@ -20,10 +21,16 @@ self.addEventListener('activate', (e) =>
   ),
 );
 
-/** Schlüssel im Zwischenspeicher: ohne ?…; die Startseite immer unter der Ordneradresse. */
+/** Prüfsumme einer Grafik (tools/build-webp.mjs), sonst null */
+function versionOf(href) {
+  return href.startsWith(`${SCOPE}assets/`) ? new URL(href).searchParams.get('v') : null;
+}
+
+/** Schlüssel im Zwischenspeicher: ohne ?… (außer der Prüfsumme); die Startseite immer unter der Ordneradresse. */
 function keyOf(req) {
   const u = new URL(req.url);
-  u.search = '';
+  const v = versionOf(u.href);
+  u.search = v ? `?v=${v}` : '';
   u.hash = '';
   return req.mode === 'navigate' || u.href === `${SCOPE}index.html` ? SCOPE : u.href;
 }
@@ -31,6 +38,12 @@ function keyOf(req) {
 async function store(key, res) {
   if (res.status !== 200) return;
   const copy = res.clone();
+  // Während einer Veröffentlichung kann noch das alte Bild kommen: nur ablegen, was zur Prüfsumme passt
+  const v = versionOf(key);
+  if (v) {
+    const sum = new Uint8Array(await crypto.subtle.digest('SHA-1', await res.clone().arrayBuffer()));
+    if (![...sum].map((b) => b.toString(16).padStart(2, '0')).join('').startsWith(v)) return;
+  }
   await (await caches.open(CACHE)).put(key, copy).catch(() => undefined); // Speicher voll: Spiel läuft trotzdem
 }
 
@@ -38,7 +51,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || !req.url.startsWith(SCOPE)) return;
   const key = keyOf(req);
-  const immutable = key.startsWith(`${SCOPE}bundle/`);
+  const immutable = key.startsWith(`${SCOPE}bundle/`) || versionOf(key) !== null;
   e.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
@@ -51,7 +64,7 @@ self.addEventListener('fetch', (e) => {
         e.waitUntil(store(key, res.clone()));
         return res;
       } catch (err) {
-        const hit = await cache.match(key, MATCH);
+        const hit = (await cache.match(key, MATCH)) ?? (await cache.match(key, { ...MATCH, ignoreSearch: true }));
         if (hit) return hit;
         throw err;
       }
@@ -69,7 +82,7 @@ self.addEventListener('message', (e) => {
       const have = new Set();
       for (const r of await cache.keys()) {
         // Alte Programmstände und nicht mehr benutzte Grafiken entfernen
-        if (/\/bundle\/[^/]+\.(js|css)$|\/assets\/.+\.(png|webp)$/.test(r.url) && !wanted.has(r.url)) await cache.delete(r);
+        if (/\/bundle\/[^/]+\.(js|css)$|\/assets\/.+\.(png|webp)(\?|$)/.test(r.url) && !wanted.has(r.url)) await cache.delete(r);
         else have.add(r.url);
       }
       const todo = [...wanted].filter((u) => !have.has(u));
