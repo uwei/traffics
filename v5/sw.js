@@ -68,8 +68,8 @@ self.addEventListener('message', (e) => {
       const wanted = new Set(urls);
       const have = new Set();
       for (const r of await cache.keys()) {
-        // Alte Programmstände entfernen
-        if (/\/bundle\/[^/]+\.(js|css)$/.test(r.url) && !wanted.has(r.url)) await cache.delete(r);
+        // Alte Programmstände und nicht mehr benutzte Grafiken entfernen
+        if (/\/bundle\/[^/]+\.(js|css)$|\/assets\/.+\.(png|webp)$/.test(r.url) && !wanted.has(r.url)) await cache.delete(r);
         else have.add(r.url);
       }
       const todo = [...wanted].filter((u) => !have.has(u));
